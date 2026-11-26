@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Media Pembelajaran Interaktif Jenjang TK/PAUD Petualangan Satwa Endemik Papua Barat Daya (Kuskus Waigeo, Ikan Pari Manta, Penyu Belimbing, Burung Cenderawasih, dan Burung Kasuari)." />
+  <title>Petualangan Satwa Endemik Papua Barat Daya — Media Pembelajaran TK/PAUD</title>
+  <style>
+    /* RESET & FULL-SCREEN GITHUB PAGES LAYOUT */
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Comic Sans MS', 'Segoe UI', Arial, sans-serif;
+      background-color: #bae6fd;
+      color: #1e293b;
+    }
+
+    /* CONTAINER UTAMA LAYAR PENUH */
+    #kkg-tk-player {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)),
+        url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhTJxUhNbZ42f_9wjf9GykjorFb0GejXdfDfsRh2-H2qjhdkW4mhyphenhyphenRmamfTCfxJwQHy_QcID6W2Wegh3_YV7yk59JBUX5iur0alCpGU1tVO4UGdMep3s9fnpo9HCgXJtSW61Fxc9bsi-VFD0oFE6RaIWsRum-xLb0dgF_Hgbre5LDbrs__y1yzeUHRb1l4/s2752/Gemini_Generated_Image_pnqvk9pnqvk9pnqv.jpg') center/cover no-repeat;
+      background-color: #bae6fd;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOPBAR CERIA */
+    .tk-topbar {
+      width: 100%;
+      background: linear-gradient(90deg, #059669 0%, #0ea5e9 50%, #f59e0b 100%);
+      color: #ffffff;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 14px rgba(4, 120, 87, 0.25);
+      z-index: 10;
+    }
+
+    .tk-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+
+    .tk-title-wrap {
+      min-width: 0;
+    }
+
+    .tk-app-title {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tk-app-sub {
+      color: #fef9c3;
+      font-size: 12.5px;
+    }
+
+    .tk-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .tk-audio-btn {
+      background: #ec4899;
+      color: #ffffff;
+      border: 2px solid #fce7f3;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s;
+    }
+
+    .tk-audio-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .tk-audio-btn.off {
+      background: #065f46;
+      color: #a7f3d0;
+      border-color: #34d399;
+    }
+
+    .tk-star-badge {
+      background: #065f46;
+      color: #ffffff;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tk-fs-btn {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .tk-fs-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(1.04);
+    }
+
+    #tk-yt-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0.01;
+      pointer-events: none;
+      bottom: 0;
+      right: 0;
+    }
+
+    /* MENU NAVIGASI BESAR RAMAH ANAK TK */
+    .tk-nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 3px dashed #34d399;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .tk-tab-btn {
+      background: #ffffff;
+      color: #065f46;
+      border: 3px solid #34d399;
+      padding: 11px 20px;
+      border-radius: 20px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .tk-tab-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .tk-tab-btn.active {
+      background: #f59e0b;
+      color: #ffffff;
+      border-color: #d97706;
+      box-shadow: 0 5px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    /* AREA KONTEN */
+    .tk-body {
+      flex: 1;
+      width: 100%;
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .tk-panel {
+      display: none;
+      width: 100%;
+      max-width: 1400px;
+    }
+
+    .tk-panel.active {
+      display: block;
+    }
+
+    /* KARTU SATWA BESAR BERWARNA */
+    .tk-animal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .tk-animal-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 5px solid #38bdf8;
+      border-radius: 24px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.22);
+    }
+
+    .tk-animal-card:hover,
+    .tk-animal-card.selected {
+      transform: translateY(-6px) scale(1.03);
+      border-color: #f59e0b;
+      background: #fefce8;
+    }
+
+    .tk-photo-frame {
+      width: 100%;
+      height: 185px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #e0f2fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #bae6fd;
+    }
+
+    .tk-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tk-animal-name {
+      font-size: 19px;
+      font-weight: 900;
+      color: #0369a1;
+      margin-top: 10px;
+    }
+
+    .tk-speech-box {
+      background: rgba(255, 255, 255, 0.96);
+      border: 4px solid #10b981;
+      border-radius: 22px;
+      padding: 18px 24px;
+      text-align: center;
+      font-size: 19.5px;
+      font-weight: 700;
+      color: #064e3b;
+      line-height: 1.55;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+    }
+
+    /* GAME TEBAK BAYANGAN FOTO ASLI HITAM PUTIH / SKETSA */
+    .tk-shadow-stage {
+      background: rgba(255, 255, 255, 0.96);
+      border: 5px solid #8b5cf6;
+      border-radius: 26px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(109, 40, 217, 0.2);
+    }
+
+    .tk-shadow-header {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .tk-shadow-title {
+      color: #6d28d9;
+      font-size: 21px;
+      font-weight: 900;
+    }
+
+    .tk-hear-btn {
+      background: #8b5cf6;
+      border: none;
+      border-radius: 999px;
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 7px 15px;
+    }
+
+    .tk-shadow-arena {
+      width: 270px;
+      height: 220px;
+      margin: 0 auto;
+      background: #f8fafc;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px dashed #8b5cf6;
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.16);
+    }
+
+    .tk-shadow-arena img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.4s ease, transform 0.4s ease;
+    }
+
+    .tk-filter-bw {
+      filter: grayscale(100%) contrast(210%) brightness(45%);
+    }
+
+    .tk-filter-sketch {
+      filter: grayscale(100%) contrast(450%) invert(100%) brightness(115%);
+    }
+
+    .tk-filter-reveal {
+      filter: none !important;
+      transform: scale(1.04);
+    }
+
+    .tk-mode-pill {
+      background: #ede9fe;
+      color: #5b21b6;
+      border: 2px solid #c4b5fd;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tk-mode-pill.active {
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #6d28d9;
+    }
+
+    .tk-shadow-options {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .tk-opt-btn {
+      background: #f8fafc;
+      border: 4px solid #cbd5e1;
+      border-radius: 22px;
+      padding: 12px;
+      cursor: pointer;
+      width: 225px;
+      transition: all 0.2s;
+    }
+
+    .tk-opt-btn:hover {
+      border-color: #8b5cf6;
+      background: #faf5ff;
+      transform: scale(1.04);
+    }
+
+    .tk-opt-btn .tk-photo-frame {
+      height: 145px;
+    }
+
+    /* GAME BERHITUNG BESAR */
+    .tk-count-stage {
+      background: rgba(255, 255, 255, 0.96);
+      border: 5px solid #f97316;
+      border-radius: 26px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(234, 88, 12, 0.2);
+    }
+
+    .tk-count-grid {
+      align-items: center;
+      background: #fff7ed;
+      border-radius: 20px;
+      border: 3px dashed #fdba74;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 16px;
+      min-height: 170px;
+      padding: 16px;
+    }
+
+    .tk-count-item {
+      width: 170px;
+      height: 150px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 4px solid #fb923c;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tk-count-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tk-num-btn {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      border: 4px solid #ea580c;
+      background: #fff7ed;
+      color: #c2410c;
+      font-size: 32px;
+      font-weight: 900;
+      cursor: pointer;
+      margin: 6px;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .tk-num-btn:hover {
+      background: #f97316;
+      color: #ffffff;
+      transform: scale(1.08);
+    }
+
+    /* TENTANG KARYA */
+    .tk-about-card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 24px;
+      border: 4px solid #10b981;
+      margin: 0 auto;
+      max-width: 820px;
+      padding: 24px;
+      box-shadow: 0 8px 22px rgba(4, 120, 87, 0.18);
+    }
+
+    .tk-about-table {
+      border-collapse: collapse;
+      font-size: 15px;
+      margin-bottom: 16px;
+      width: 100%;
+    }
+
+    .tk-about-table td {
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .tk-about-guide {
+      background: #ecfdf5;
+      border-radius: 14px;
+      color: #065f46;
+      font-size: 14.5px;
+      line-height: 1.6;
+      padding: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .tk-topbar { padding: 8px 12px; }
+      .tk-app-title { font-size: 14.5px; }
+      .tk-tab-btn { font-size: 14px; padding: 9px 13px; }
+      .tk-body { padding: 14px; }
+      .tk-photo-frame { height: 145px; }
+      .tk-speech-box { font-size: 16px; padding: 14px; }
+      .tk-num-btn { width: 62px; height: 62px; font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="kkg-tk-player" onclick="tkAutoPlayYT()">
+    <!-- MUSIK YOUTUBE LATAR -->
+    <div id="tk-yt-hidden">
+      <div id="tk-yt-frame"></div>
+    </div>
+
+    <!-- TOPBAR -->
+    <div class="tk-topbar">
+      <div class="tk-topbar-left">
+        <span style="flex-shrink: 0; font-size: 28px;">🌴</span>
+        <div class="tk-title-wrap">
+          <div class="tk-app-title">PETUALANGAN SATWA ENDEMIK PAPUA BARAT DAYA</div>
+          <div class="tk-app-sub">Media Pembelajaran Interaktif • Jenjang TK / PAUD</div>
+        </div>
+      </div>
+      <div class="tk-topbar-right">
+        <button class="tk-audio-btn off" id="tk-yt-btn" onclick="tkToggleYT(event)" type="button">
+          🔇 Musik Ceria: OFF
+        </button>
+        <span class="tk-star-badge">⭐ Bintangku: <span id="tk-stars">0</span></span>
+        <button class="tk-fs-btn" id="tk-fs-btn" onclick="kkgTKFullscreen(event)" type="button">
+          ⛶ Layar Penuh
+        </button>
+      </div>
+    </div>
+
+    <!-- NAVIGASI PERMAINAN -->
+    <div class="tk-nav">
+      <button class="tk-tab-btn active" onclick="tkSwitchTab('kenal', this)" type="button">🦜 1. Kenal Satwa</button>
+      <button class="tk-tab-btn" onclick="tkSwitchTab('bayangan', this)" type="button">🔍 2. Tebak Bayangan</button>
+      <button class="tk-tab-btn" onclick="tkSwitchTab('hitung', this)" type="button">🔢 3. Ayo Berhitung (1–5)</button>
+      <button class="tk-tab-btn" onclick="tkSwitchTab('tentang', this)" type="button">ℹ️ Tentang</button>
+    </div>
+
+    <!-- KONTEN PERMAINAN -->
+    <div class="tk-body">
+
+      <!-- 1. KENAL SATWA & SUARA -->
+      <div class="tk-panel active" id="tk-tab-kenal">
+        <div class="tk-animal-grid" id="tk-cards-wrap"></div>
+        <div class="tk-speech-box" id="tk-animal-story">
+          👆 Sentuh gambar satwa di atas untuk mendengarkan nama dan ceritanya!
+        </div>
+      </div>
+
+      <!-- 2. TEBAK BAYANGAN FOTO ASLI HITAM PUTIH / GARIS SKETSA -->
+      <div class="tk-panel" id="tk-tab-bayangan">
+        <div class="tk-shadow-stage">
+          <div class="tk-shadow-header">
+            <span class="tk-shadow-title">🔍 Siapakah pemilik foto bayangan di bawah ini?</span>
+            <button class="tk-hear-btn" onclick="tkRepeatShadowPrompt()" type="button">🔊 Dengar Soal</button>
+            <button class="tk-mode-pill active" id="tk-btn-bw" onclick="tkSetShadowStyle('bw')" type="button">🌑 Hitam Putih</button>
+            <button class="tk-mode-pill" id="tk-btn-sketch" onclick="tkSetShadowStyle('sketch')" type="button">✏️ Garis Sketsa</button>
+          </div>
+          <div class="tk-shadow-arena" id="tk-shadow-target"></div>
+          <div class="tk-shadow-options" id="tk-shadow-opts"></div>
+          <div id="tk-shadow-feedback" style="font-size: 20px; font-weight: 900; margin-top: 16px; min-height: 30px;"></div>
+        </div>
+      </div>
+
+      <!-- 3. AYO BERHITUNG 1-5 -->
+      <div class="tk-panel" id="tk-tab-hitung">
+        <div class="tk-count-stage">
+          <div id="tk-count-prompt" style="color: #c2410c; font-size: 21px; font-weight: 900; margin-bottom: 12px;">🔢 Ada berapa ekor satwa di bawah ini?</div>
+          <div class="tk-count-grid" id="tk-count-items"></div>
+          <div>
+            <button class="tk-num-btn" onclick="tkCheckCount(1)" type="button">1</button>
+            <button class="tk-num-btn" onclick="tkCheckCount(2)" type="button">2</button>
+            <button class="tk-num-btn" onclick="tkCheckCount(3)" type="button">3</button>
+            <button class="tk-num-btn" onclick="tkCheckCount(4)" type="button">4</button>
+            <button class="tk-num-btn" onclick="tkCheckCount(5)" type="button">5</button>
+          </div>
+          <div id="tk-count-feedback" style="font-size: 20px; font-weight: 900; margin-top: 14px; min-height: 30px;"></div>
+        </div>
+      </div>
+
+      <!-- 4. TENTANG KARYA -->
+      <div class="tk-panel" id="tk-tab-tentang">
+        <div class="tk-about-card">
+          <h3 style="color: #047857; font-size: 22px; margin-top: 0;">ℹ️ Tentang Media Pembelajaran TK/PAUD</h3>
+          <table class="tk-about-table">
+            <tbody>
+              <tr>
+                <td style="color: #64748b; width: 180px;">Judul Media</td>
+                <td style="font-weight: bold;">Petualangan Satwa Endemik Papua Barat Daya</td>
+              </tr>
+              <tr>
+                <td style="color: #64748b;">Pengembang</td>
+                <td style="color: #047857; font-weight: bold;">Mansyur Hidayat</td>
+              </tr>
+              <tr>
+                <td style="color: #64748b;">Jenjang Sasaran</td>
+                <td>TK / PAUD (Usia 4–6 Tahun)</td>
+              </tr>
+              <tr>
+                <td style="color: #64748b;">Aspek Perkembangan</td>
+                <td>Nilai Agama &amp; Budi Pekerti (Cinta Alam), Kognitif, Bahasa, Sosial-Emosional, dan Seni</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="tk-about-guide">
+            <strong>Petunjuk Guru / Orang Tua:</strong><br />
+            Ajak anak menyentuh gambar satwa untuk mendengarkan suara pemandu Bahasa Indonesia secara otomatis, dilanjutkan bermain <em>Tebak Bayangan</em> (mode Hitam Putih atau Garis Sketsa dari foto asli) dan <em>Ayo Berhitung</em> untuk mengumpulkan bintang penghargaan.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // === DATA SATWA ENDEMIK PAPUA BARAT DAYA ===
+    var tkAnimals = [
+      {
+        id: 'kuskus',
+        name: 'Kuskus Waigeo',
+        habitat: 'Hutan Pulau Waigeo',
+        border: '#10b981',
+        photo: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiifz8JePFeZli5C9rovCOiHY9MulkA3VjF0mGIp9nV0xqLRL3KDGBBCnvldGe_m3X0ZE13JO47Jt6yOm-HVb9j1o8-nJcOjiXsPyFbl6UEZTknH5ufSfU7AL7bcGImQHw3j_OUTmFt6A5jbrsAO74gierWk8p2Z9epu86nmaeJrSAiZwPTQKx64ZJMjIM/s1672/Kuskus%20Waigeo%20di%20Hutan%20Raja%20Ampat.png',
+        desc: 'Ini Kuskus Waigeo! Hewan berkantung berbulu cokelat kemerahan dan krem dengan ekor melingkar yang lucu dan tinggal di dahan pohon.',
+        svg: '<svg viewBox="0 0 120 120" width="96" height="96"><rect width="120" height="120" rx="14" fill="#dcfce7"/><ellipse cx="64" cy="70" rx="26" ry="22" fill="#92400e"/></svg>'
+      },
+      {
+        id: 'manta',
+        name: 'Ikan Pari Manta',
+        habitat: 'Laut Misool & Wayag',
+        border: '#6366f1',
+        photo: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWSrJ8ywPGNOh62v4GPTvYTub1zT3hpd21MHd8JIg_jskto_PYJuQ6l4wShcCFhpr59NQk49ERsx-hbsctYU1u2qB6sMHGYkJWX0HpI_zexklUkWTYGnau3xB3E3IEOp2waZ1tCWOBdAtRvAfArjWXc8KDaPwBcwR36P7NIw1KW4VIrvpTKtbTherGIFY/s1774/Manta%20Raksasa%20di%20Terumbu%20Karang.png',
+        desc: 'Ini Ikan Pari Manta! Sayapnya sangat lebar seperti terbang di dalam air laut Raja Ampat yang jernih.',
+        svg: '<svg viewBox="0 0 120 120" width="96" height="96"><rect width="120" height="120" rx="14" fill="#e0f2fe"/><path d="M60,30 L108,58 L60,82 L12,58 Z" fill="#1e293b"/></svg>'
+      },
+      {
+        id: 'penyu',
+        name: 'Penyu Belimbing',
+        habitat: 'Pantai Raja Ampat & Tambrauw',
+        border: '#0ea5e9',
+        photo: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhbGq_ZsUU-l99d9RbkstSUjejB6dNx13F_9kxbW7Vp5r1xaW0XaAINvY4cbT2UG1AozKDbszYty4f85F5B9CPPGhaC3lLI92hU9rU6hx2cX2pCkFT817TyIKKgB4cDk6aqK-goq38KkIiwx48AEtx-3fDq9MfSYxxLYNFwpiT9wTbpFU12RimSEM2aFZQ/s1774/Penyu%20Belimbing%20di%20Terumbu%20Karang%20Tropis.png',
+        desc: 'Ini Penyu Belimbing! Penyu laut terbesar di dunia yang suka berenang di laut dan bertelur di pantai Papua Barat Daya.',
+        svg: '<svg viewBox="0 0 120 120" width="96" height="96"><rect width="120" height="120" rx="14" fill="#cffafe"/><ellipse cx="60" cy="66" rx="26" ry="30" fill="#1e3a8a"/></svg>'
+      },
+      {
+        id: 'cenderawasih',
+        name: 'Burung Cenderawasih',
+        habitat: 'Hutan Waigeo & Batanta',
+        border: '#f59e0b',
+        photo: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0NUeHeHFvKm4utQx3-EN4QmCLhIj3hK27ft_tZCcJrnAIqVsO-pstEbKvaHUWjkGVUFOkj2xX_sPTcMPqhNKPWdSLU6NR9hf9TSO6p3Hx_aQaXZeyK2vGR46d0ifuZ4rcuSyn2indeuHZyqyG3qnCJvNkz2vdOtP7IUEtmRZUwjT-D2XQ8elYca2zH-s/s1672/Cenderawasih%20Raja%20Ampat%20di%20Hutan%20Tropis.png',
+        desc: 'Ini Burung Cenderawasih! Bulunya berwarna kuning, merah, dan putih sangat indah. Dijuluki Burung Surga dari Papua!',
+        svg: '<svg viewBox="0 0 120 120" width="96" height="96"><rect width="120" height="120" rx="14" fill="#fef9c3"/><ellipse cx="62" cy="68" rx="22" ry="15" fill="#92400e"/></svg>'
+      },
+      {
+        id: 'kasuari',
+        name: 'Burung Kasuari',
+        habitat: 'Hutan Sorong & Maybrat',
+        border: '#ec4899',
+        photo: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjdZ5yOEPKP7E1rNcRuY4m0UprNuyPcRsJY3yIaJGj85A7envIuin-75l6WAVsA7Z7dNDON4j2WHh-_lM0287GOjRTLk2WImJ1drfoMh_P-6D3ztui1sPDjKSp21mVWWQv5l6eOgUYRvspKKz5_-eOwm7Saen-NuisgN-kkZE8r3TWmQHUZMbkDyCBrSmU/s1672/Kasuari%20di%20Pantai%20Tropis%20Papua%20Barat%20Daya%20(1).png',
+        desc: 'Ini Burung Kasuari! Burung besar berbulu hitam dengan mahkota keras di kepalanya dan leher berwarna biru cerah.',
+        svg: '<svg viewBox="0 0 120 120" width="96" height="96"><rect width="120" height="120" rx="14" fill="#fce7f3"/><ellipse cx="64" cy="76" rx="24" ry="18" fill="#1e293b"/></svg>'
+      }
+    ];
+
+    var tkStars = 0;
+    var tkCurrentShadow = null;
+    var tkShadowStyle = 'bw';
+    var tkCurrentCount = 3;
+
+    function tkMediaHTML(animal, extraClass) {
+      return '<div class="tk-photo-frame ' + (extraClass || '') + '" style="border-color:' + animal.border + ';">' +
+        '<img src="' + animal.photo + '" alt="' + animal.name + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';">' +
+        '<div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">' + animal.svg + '</div>' +
+      '</div>';
+    }
+
+    // === SUARA PEMANDU BAHASA INDONESIA & EFEK NADA ===
+    function tkSpeak(text) {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = 'id-ID';
+          u.rate = 0.92;
+          u.pitch = 1.15;
+          window.speechSynthesis.speak(u);
+        }
+      } catch (err) {}
+    }
+
+    function tkTone(ok) {
+      try {
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        var ctx = new AudioCtx();
+        var now = ctx.currentTime;
+        var osc = ctx.createOscillator();
+        var g = ctx.createGain();
+        if (ok) {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.1);
+          osc.frequency.setValueAtTime(783.99, now + 0.2);
+          g.gain.setValueAtTime(0.08, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(260, now);
+          osc.frequency.linearRampToValueAtTime(200, now + 0.22);
+          g.gain.setValueAtTime(0.06, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+        }
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.46);
+      } catch (err) {}
+    }
+
+    function tkAddStar() {
+      tkStars++;
+      var el = document.getElementById('tk-stars');
+      if (el) el.textContent = tkStars;
+    }
+
+    // === YOUTUBE MUSIK CERIA ANAK ===
+    var tkYTPlayer = null;
+    var tkYTReady = false;
+    var tkYTPlaying = false;
+    var tkYTUserMuted = false;
+
+    (function loadTKYouTube() {
+      if (!window.YT) {
+        var tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        var first = document.getElementsByTagName('script')[0];
+        if (first && first.parentNode) first.parentNode.insertBefore(tag, first);
+        else document.head.appendChild(tag);
+      } else if (window.YT && window.YT.Player) {
+        onYouTubeIframeAPIReady();
+      }
+    })();
+
+    function onYouTubeIframeAPIReady() {
+      if (tkYTPlayer || !window.YT || !window.YT.Player) return;
+      tkYTPlayer = new YT.Player('tk-yt-frame', {
+        height: '100',
+        width: '100',
+        videoId: 'k1-TrAvp_xs',
+        playerVars: {
+          autoplay: 1,
+          loop: 1,
+          playlist: 'k1-TrAvp_xs',
+          controls: 0,
+          rel: 0
+        },
+        events: {
+          onReady: function(e) {
+            tkYTReady = true;
+            e.target.setVolume(30);
+            e.target.playVideo();
+          },
+          onStateChange: function(e) {
+            var btn = document.getElementById('tk-yt-btn');
+            if (e.data === YT.PlayerState.PLAYING) {
+              tkYTPlaying = true;
+              if (btn) { btn.classList.remove('off'); btn.textContent = '🔊 Musik Ceria: ON'; }
+            } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
+              tkYTPlaying = false;
+              if (btn) { btn.classList.add('off'); btn.textContent = '🔇 Musik Ceria: OFF'; }
+            }
+          }
+        }
+      });
+    }
+
+    function tkAutoPlayYT() {
+      if (tkYTReady && tkYTPlayer && !tkYTPlaying && !tkYTUserMuted) {
+        tkYTPlayer.unMute();
+        tkYTPlayer.setVolume(30);
+        tkYTPlayer.playVideo();
+      }
+    }
+
+    function tkToggleYT(e) {
+      if (e) e.stopPropagation();
+      if (!tkYTReady || !tkYTPlayer) return;
+      if (tkYTPlaying) {
+        tkYTUserMuted = true;
+        tkYTPlayer.pauseVideo();
+      } else {
+        tkYTUserMuted = false;
+        tkYTPlayer.unMute();
+        tkYTPlayer.setVolume(30);
+        tkYTPlayer.playVideo();
+      }
+    }
+
+    // === NAVIGASI TAB ===
+    function tkSwitchTab(id, btn) {
+      tkAutoPlayYT();
+      document.querySelectorAll('#kkg-tk-player .tk-panel').forEach(function(p) { p.classList.remove('active'); });
+      document.querySelectorAll('#kkg-tk-player .tk-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.getElementById('tk-tab-' + id).classList.add('active');
+      btn.classList.add('active');
+      if (id === 'bayangan') tkNewShadowRound();
+      if (id === 'hitung') tkNewCountRound();
+    }
+
+    // === RENDER KARTU KENAL SATWA ===
+    (function initAnimalCards() {
+      var wrap = document.getElementById('tk-cards-wrap');
+      if (!wrap) return;
+      tkAnimals.forEach(function(a) {
+        var card = document.createElement('div');
+        card.className = 'tk-animal-card';
+        card.style.borderColor = a.border;
+        card.innerHTML = tkMediaHTML(a) +
+          '<div class="tk-animal-name">' + a.name + '</div>' +
+          '<div style="font-size:13px;color:#64748b;margin-top:2px;">📍 ' + a.habitat + '</div>';
+        card.onclick = function() {
+          document.querySelectorAll('.tk-animal-card').forEach(function(c) { c.classList.remove('selected'); });
+          card.classList.add('selected');
+          document.getElementById('tk-animal-story').innerHTML = '🔊 <strong>' + a.name + ':</strong> ' + a.desc;
+          tkTone(true);
+          tkSpeak(a.desc);
+        };
+        wrap.appendChild(card);
+      });
+    })();
+
+    // === GAME TEBAK BAYANGAN (FOTO ASLI HITAM PUTIH / GARIS SKETSA) ===
+    function tkRepeatShadowPrompt() {
+      tkSpeak('Siapakah pemilik foto bayangan di kotak ini?');
+    }
+
+    function tkSetShadowStyle(mode) {
+      tkShadowStyle = mode;
+      var btnBw = document.getElementById('tk-btn-bw');
+      var btnSk = document.getElementById('tk-btn-sketch');
+      if (btnBw && btnSk) {
+        btnBw.classList.toggle('active', mode === 'bw');
+        btnSk.classList.toggle('active', mode === 'sketch');
+      }
+      var img = document.getElementById('tk-shadow-img');
+      if (img && !img.classList.contains('tk-filter-reveal')) {
+        img.className = mode === 'sketch' ? 'tk-filter-sketch' : 'tk-filter-bw';
+      }
+    }
+
+    function tkNewShadowRound() {
+      var shuffled = tkAnimals.slice().sort(function() { return 0.5 - Math.random(); });
+      tkCurrentShadow = shuffled[0];
+      var choices = shuffled.slice(0, 3).sort(function() { return 0.5 - Math.random(); });
+
+      var filterClass = tkShadowStyle === 'sketch' ? 'tk-filter-sketch' : 'tk-filter-bw';
+      var targetBox = document.getElementById('tk-shadow-target');
+      targetBox.innerHTML = '<img id="tk-shadow-img" class="' + filterClass + '" src="' + tkCurrentShadow.photo + '" alt="Bayangan Satwa">';
+
+      var optsWrap = document.getElementById('tk-shadow-opts');
+      optsWrap.innerHTML = '';
+      document.getElementById('tk-shadow-feedback').innerHTML = '';
+
+      choices.forEach(function(opt) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tk-opt-btn';
+        btn.style.borderColor = opt.border;
+        btn.innerHTML = tkMediaHTML(opt) + '<div style="font-weight:900;font-size:16px;color:#1e293b;margin-top:8px;">' + opt.name + '</div>';
+        btn.onclick = function() {
+          if (opt.id === tkCurrentShadow.id) {
+            var shadowImg = document.getElementById('tk-shadow-img');
+            if (shadowImg) shadowImg.classList.add('tk-filter-reveal');
+            tkTone(true);
+            tkAddStar();
+            var msg = 'Hebat sekali! Itu adalah ' + tkCurrentShadow.name + '!';
+            var fb = document.getElementById('tk-shadow-feedback');
+            fb.style.color = '#059669';
+            fb.innerHTML = '🎉 ' + msg;
+            tkSpeak(msg);
+            setTimeout(tkNewShadowRound, 2500);
+          } else {
+            tkTone(false);
+            var tryMsg = 'Ayo coba perhatikan gambarnya lagi!';
+            var fbErr = document.getElementById('tk-shadow-feedback');
+            fbErr.style.color = '#dc2626';
+            fbErr.innerHTML = '🤔 ' + tryMsg;
+            tkSpeak(tryMsg);
+          }
+        };
+        optsWrap.appendChild(btn);
+      });
+    }
+
+    // === GAME AYO BERHITUNG 1-5 ===
+    function tkNewCountRound() {
+      var animal = tkAnimals[Math.floor(Math.random() * tkAnimals.length)];
+      tkCurrentCount = Math.floor(Math.random() * 5) + 1;
+      var promptText = '🔢 Ada berapa ekor ' + animal.name + ' di bawah ini?';
+      document.getElementById('tk-count-prompt').textContent = promptText;
+      document.getElementById('tk-count-feedback').innerHTML = '';
+      var box = document.getElementById('tk-count-items');
+      box.innerHTML = '';
+      for (var i = 0; i < tkCurrentCount; i++) {
+        var item = document.createElement('div');
+        item.className = 'tk-count-item';
+        item.style.borderColor = animal.border;
+        item.innerHTML = '<img src="' + animal.photo + '" alt="' + animal.name + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';"><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">' + animal.svg + '</div>';
+        box.appendChild(item);
+      }
+    }
+
+    function tkCheckCount(num) {
+      var fb = document.getElementById('tk-count-feedback');
+      if (num === tkCurrentCount) {
+        tkTone(true);
+        tkAddStar();
+        var msg = 'Benar! Jumlahnya ada ' + tkCurrentCount + ' ekor!';
+        fb.style.color = '#059669';
+        fb.innerHTML = '⭐ ' + msg;
+        tkSpeak(msg);
+        setTimeout(tkNewCountRound, 2200);
+      } else {
+        tkTone(false);
+        var msgNo = 'Yuk kita hitung bersama lagi pelan-pelan!';
+        fb.style.color = '#dc2626';
+        fb.innerHTML = '🤗 ' + msgNo;
+        tkSpeak(msgNo);
+      }
+    }
+
+    // === MODE LAYAR PENUH ===
+    function kkgTKFullscreen(e) {
+      if (e) e.stopPropagation();
+      tkAutoPlayYT();
+      var el = document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (el.requestFullscreen) el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    }
+  </script>
+</body>
+</html>
